@@ -1,0 +1,202 @@
+[
+    {
+        "expense_id": "EXP-0001",
+        "employee": "Eva Brown",
+        "department": "Sales",
+        "amount": 656.94,
+        "category": "Training",
+        "description": "Expense claim 1",
+        "submitted_date": "2026-06-13",
+        "status": "Pending"
+    },
+    {
+        "expense_id": "EXP-0002",
+        "employee": "Frank Wilson",
+        "department": "Finance",
+        "amount": 1496.06,
+        "category": "Meals",
+        "description": "Expense claim 2",
+        "submitted_date": "2026-06-06",
+        "status": "Pending"
+    },
+    {
+        "expense_id": "EXP-0003",
+        "employee": "Henry Adams",
+        "department": "Engineering",
+        "amount": 1139.78,
+        "category": "Travel",
+        "description": "Expense claim 3",
+        "submitted_date": "2026-06-29",
+        "status": "Pending"
+    },
+    {
+        "expense_id": "EXP-0004",
+        "employee": "Carol Davis",
+        "department": "Marketing",
+        "amount": 904.7,
+        "category": "Office Supplies",
+        "description": "Expense claim 4",
+        "submitted_date": "2026-06-14",
+        "status": "Pending"
+    },
+    {
+        "expense_id": "EXP-0005",
+        "employee": "Henry Adams",
+        "department": "Sales",
+        "amount": 395.84,
+        "category": "Training",
+        "description": "Expense claim 5",
+        "submitted_date": "2026-07-08",
+        "status": "Pending"
+    },
+    {
+        "expense_id": "EXP-0006",
+        "employee": "Bob Smith",
+        "department": "Sales",
+        "amount": 1132.54,
+        "category": "Software",
+        "description": "Expense claim 6",
+        "submitted_date": "2026-07-01",
+        "status": "Pending"
+    },
+    {
+        "expense_id": "EXP-0007",
+        "employee": "Grace Taylor",
+        "department": "Finance",
+        "amount": 694.24,
+        "category": "Software",
+        "description": "Expense claim 7",
+        "submitted_date": "2026-06-06",
+        "status": "Rejected"
+    },
+    {
+        "expense_id": "EXP-0008",
+        "employee": "Bob Smith",
+        "department": "HR",
+        "amount": 1266.46,
+        "category": "Training",
+        "description": "Expense claim 8",
+        "submitted_date": "2026-05-31",
+        "status": "Approved"
+    },
+    {
+        "expense_id": "EXP-0009",
+        "employee": "Carol Davis",
+        "department": "HR",
+        "amount": 1149.7,
+        "category": "Training",
+        "description": "Expense claim 9",
+        "submitted_date": "2026-06-05",
+        "status": "Approved"
+    },
+    {
+        "expense_id": "EXP-0010",
+        "employee": "Frank Wilson",
+        "department": "Marketing",
+        "amount": 53.73,
+        "category": "Software",
+        "description": "Expense claim 10",
+        "submitted_date": "2026-06-19",
+        "status": "Approved"
+    },
+    {
+        "expense_id": "EXP-0011",
+        "employee": "Alice Johnson",
+        "department": "Finance",
+        "amount": 1320.06,
+        "category": "Travel",
+        "description": "Expense claim 11",
+        "submitted_date": "2026-07-03",
+        "status": "Approved"
+    },
+    {
+        "expense_id": "EXP-0012",
+        "employee": "Henry Adams",
+        "department": "Engineering",
+        "amount": 1467.53,
+        "category": "Training",
+        "description": "Expense claim 12",
+        "submitted_date": "2026-06-30",
+        "status": "Pending"
+    },
+    {
+        "expense_id": "EXP-0013",
+        "employee": "Henry Adams",
+        "department": "Sales",
+        "amount": 268.56,
+        "category": "Training",
+        "description": "Expense claim 13",
+        "submitted_date": "2026-05-31",
+        "status": "Approved"
+    },
+    {
+        "expense_id": "EXP-0014",
+        "employee": "David Lee",
+        "department": "Sales",
+        "amount": 1139.02,
+        "category": "Meals",
+        "description": "Expense claim 14",
+        "submitted_date": "2026-06-19",
+        "status": "Rejected"
+    },
+    {
+        "expense_id": "EXP-0015",
+        "employee": "Frank Wilson",
+        "department": "Marketing",
+        "amount": 1351.93,
+        "category": "Office Supplies",
+        "description": "Expense claim 15",
+        "submitted_date": "2026-07-01",
+        "status": "Rejected"
+    },
+    {
+        "expense_id": "EXP-0016",
+        "employee": "David Lee",
+        "department": "Engineering",
+        "amount": 523.68,
+        "category": "Training",
+        "description": "Expense claim 16",
+        "submitted_date": "2026-06-03",
+        "status": "Approved"
+    },
+    {
+        "expense_id": "EXP-0017",
+        "employee": "David Lee",
+        "department": "Engineering",
+        "amount": 129.71,
+        "category": "Travel",
+        "description": "Expense claim 17",
+        "submitted_date": "2026-06-24",
+        "status": "Approved"
+    },
+    {
+        "expense_id": "EXP-0018",
+        "employee": "Alice Johnson",
+        "department": "HR",
+        "amount": 129.51,
+        "category": "Meals",
+        "description": "Expense claim 18",
+        "submitted_date": "2026-06-21",
+        "status": "Approved"
+    },
+    {
+        "expense_id": "EXP-0019",
+        "employee": "Henry Adams",
+        "department": "Finance",
+        "amount": 820.37,
+        "category": "Training",
+        "description": "Expense claim 19",
+        "submitted_date": "2026-06-02",
+        "status": "Pending"
+    },
+    {
+        "expense_id": "EXP-0020",
+        "employee": "David Lee",
+        "department": "Marketing",
+        "amount": 1216.06,
+        "category": "Meals",
+        "description": "Expense claim 20",
+        "submitted_date": "2026-07-02",
+        "status": "Rejected"
+    }
+]

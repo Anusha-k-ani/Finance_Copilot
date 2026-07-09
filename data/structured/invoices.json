@@ -1,0 +1,152 @@
+[
+    {
+        "invoice_id": "INV-0001",
+        "vendor": "BrightPrint",
+        "amount": 6290.57,
+        "currency": "USD",
+        "category": "Utilities",
+        "issue_date": "2026-05-25",
+        "due_date": "2026-06-21",
+        "status": "Overdue"
+    },
+    {
+        "invoice_id": "INV-0002",
+        "vendor": "OfficeHub",
+        "amount": 17755.35,
+        "currency": "USD",
+        "category": "Office Supplies",
+        "issue_date": "2026-05-15",
+        "due_date": "2026-07-08",
+        "status": "Overdue"
+    },
+    {
+        "invoice_id": "INV-0003",
+        "vendor": "TechNova",
+        "amount": 23973.11,
+        "currency": "USD",
+        "category": "Office Supplies",
+        "issue_date": "2026-05-15",
+        "due_date": "2026-07-04",
+        "status": "Overdue"
+    },
+    {
+        "invoice_id": "INV-0004",
+        "vendor": "BrightPrint",
+        "amount": 3321.19,
+        "currency": "USD",
+        "category": "Office Supplies",
+        "issue_date": "2026-06-06",
+        "due_date": "2026-07-06",
+        "status": "Paid"
+    },
+    {
+        "invoice_id": "INV-0005",
+        "vendor": "GreenEnergy",
+        "amount": 13869.47,
+        "currency": "USD",
+        "category": "IT",
+        "issue_date": "2026-05-17",
+        "due_date": "2026-06-16",
+        "status": "Paid"
+    },
+    {
+        "invoice_id": "INV-0006",
+        "vendor": "LegalWorks",
+        "amount": 22250.84,
+        "currency": "USD",
+        "category": "Office Supplies",
+        "issue_date": "2026-06-09",
+        "due_date": "2026-07-09",
+        "status": "Pending"
+    },
+    {
+        "invoice_id": "INV-0007",
+        "vendor": "CloudCore",
+        "amount": 16870.32,
+        "currency": "USD",
+        "category": "Office Supplies",
+        "issue_date": "2026-05-26",
+        "due_date": "2026-06-25",
+        "status": "Paid"
+    },
+    {
+        "invoice_id": "INV-0008",
+        "vendor": "TravelEase",
+        "amount": 10123.03,
+        "currency": "USD",
+        "category": "IT",
+        "issue_date": "2026-06-09",
+        "due_date": "2026-07-09",
+        "status": "Paid"
+    },
+    {
+        "invoice_id": "INV-0009",
+        "vendor": "SecureNet",
+        "amount": 9526.5,
+        "currency": "USD",
+        "category": "Office Supplies",
+        "issue_date": "2026-05-04",
+        "due_date": "2026-06-03",
+        "status": "Paid"
+    },
+    {
+        "invoice_id": "INV-0010",
+        "vendor": "QuickShip",
+        "amount": 18499.04,
+        "currency": "USD",
+        "category": "Travel",
+        "issue_date": "2026-06-10",
+        "due_date": "2026-07-10",
+        "status": "Paid"
+    },
+    {
+        "invoice_id": "INV-0011",
+        "vendor": "DataSphere",
+        "amount": 24748.56,
+        "currency": "USD",
+        "category": "Utilities",
+        "issue_date": "2026-04-21",
+        "due_date": "2026-05-21",
+        "status": "Pending"
+    },
+    {
+        "invoice_id": "INV-0012",
+        "vendor": "CloudCore",
+        "amount": 6497.15,
+        "currency": "USD",
+        "category": "Software",
+        "issue_date": "2026-05-22",
+        "due_date": "2026-06-21",
+        "status": "Pending"
+    },
+    {
+        "invoice_id": "INV-0013",
+        "vendor": "DataSphere",
+        "amount": 2588.53,
+        "currency": "USD",
+        "category": "Utilities",
+        "issue_date": "2026-05-10",
+        "due_date": "2026-06-09",
+        "status": "Pending"
+    },
+    {
+        "invoice_id": "INV-0014",
+        "vendor": "GreenEnergy",
+        "amount": 10495.17,
+        "currency": "USD",
+        "category": "IT",
+        "issue_date": "2026-05-10",
+        "due_date": "2026-06-09",
+        "status": "Paid"
+    },
+    {
+        "invoice_id": "INV-0015",
+        "vendor": "OfficeHub",
+        "amount": 6919.06,
+        "currency": "USD",
+        "category": "Utilities",
+        "issue_date": "2026-06-01",
+        "due_date": "2026-07-01",
+        "status": "Pending"
+    }
+]

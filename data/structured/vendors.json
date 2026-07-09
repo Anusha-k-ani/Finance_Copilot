@@ -1,0 +1,72 @@
+[
+    {
+        "vendor_id": "VEN-001",
+        "name": "CloudCore",
+        "category": "Software",
+        "payment_terms": "Net 15",
+        "contact_email": "contact@cloudcore.com"
+    },
+    {
+        "vendor_id": "VEN-002",
+        "name": "TravelEase",
+        "category": "Office Supplies",
+        "payment_terms": "Net 15",
+        "contact_email": "contact@travelease.com"
+    },
+    {
+        "vendor_id": "VEN-003",
+        "name": "OfficeHub",
+        "category": "Travel",
+        "payment_terms": "Net 15",
+        "contact_email": "contact@officehub.com"
+    },
+    {
+        "vendor_id": "VEN-004",
+        "name": "TechNova",
+        "category": "Software",
+        "payment_terms": "Net 45",
+        "contact_email": "contact@technova.com"
+    },
+    {
+        "vendor_id": "VEN-005",
+        "name": "DataSphere",
+        "category": "Utilities",
+        "payment_terms": "Net 15",
+        "contact_email": "contact@datasphere.com"
+    },
+    {
+        "vendor_id": "VEN-006",
+        "name": "SecureNet",
+        "category": "Utilities",
+        "payment_terms": "Net 30",
+        "contact_email": "contact@securenet.com"
+    },
+    {
+        "vendor_id": "VEN-007",
+        "name": "BrightPrint",
+        "category": "Software",
+        "payment_terms": "Net 15",
+        "contact_email": "contact@brightprint.com"
+    },
+    {
+        "vendor_id": "VEN-008",
+        "name": "GreenEnergy",
+        "category": "Software",
+        "payment_terms": "Net 15",
+        "contact_email": "contact@greenenergy.com"
+    },
+    {
+        "vendor_id": "VEN-009",
+        "name": "QuickShip",
+        "category": "Travel",
+        "payment_terms": "Net 45",
+        "contact_email": "contact@quickship.com"
+    },
+    {
+        "vendor_id": "VEN-010",
+        "name": "LegalWorks",
+        "category": "Utilities",
+        "payment_terms": "Net 15",
+        "contact_email": "contact@legalworks.com"
+    }
+]
