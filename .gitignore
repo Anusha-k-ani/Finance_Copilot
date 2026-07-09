@@ -9,3 +9,5 @@ wheels/
 # Virtual environments
 .venv
 .env
+.server_boot_id
+.last_active_chat.json

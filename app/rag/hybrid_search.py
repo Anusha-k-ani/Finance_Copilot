@@ -1,4 +1,5 @@
 import pickle
+from functools import lru_cache
 from pathlib import Path
 
 import faiss
@@ -6,22 +7,32 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 
-STORE_DIR = Path("app/rag/store")
+STORE_DIR = Path(__file__).resolve().parent / "store"
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
 
-index = faiss.read_index(str(STORE_DIR / "finance.index"))
+@lru_cache(maxsize=1)
+def _get_model() -> SentenceTransformer:
+    return SentenceTransformer("all-MiniLM-L6-v2")
 
-with open(STORE_DIR / "documents.pkl", "rb") as f:
-    documents = pickle.load(f)
 
-corpus = [doc["text"] for doc in documents]
-tokenized_corpus = [doc.lower().split() for doc in corpus]
-bm25 = BM25Okapi(tokenized_corpus)
+@lru_cache(maxsize=1)
+def _get_index_and_documents():
+    index = faiss.read_index(str(STORE_DIR / "finance.index"))
+
+    with open(STORE_DIR / "documents.pkl", "rb") as file:
+        documents = pickle.load(file)
+
+    corpus = [doc["text"] for doc in documents]
+    tokenized_corpus = [doc.lower().split() for doc in corpus]
+    bm25 = BM25Okapi(tokenized_corpus)
+
+    return index, documents, bm25
 
 
 def hybrid_search(query: str, top_k: int = 5):
-    # Semantic Search
+    index, documents, bm25 = _get_index_and_documents()
+    model = _get_model()
+
     query_embedding = model.encode([query], convert_to_numpy=True).astype("float32")
     distances, indices = index.search(query_embedding, top_k)
 
@@ -29,7 +40,6 @@ def hybrid_search(query: str, top_k: int = 5):
     for score, idx in zip(distances[0], indices[0]):
         semantic_results[idx] = float(score)
 
-    # BM25 Search
     tokenized_query = query.lower().split()
     bm25_scores = bm25.get_scores(tokenized_query)
 
@@ -39,7 +49,6 @@ def hybrid_search(query: str, top_k: int = 5):
         if score > 0
     }
 
-    # Merge Scores
     combined = {}
 
     for idx in set(semantic_results.keys()).union(keyword_results.keys()):
@@ -71,7 +80,7 @@ if __name__ == "__main__":
 
     print("\nTop Results\n")
 
-    for i, r in enumerate(results, 1):
-        print(f"{i}. {r['source']} ({r['score']})")
-        print(r["text"][:250])
+    for i, result in enumerate(results, 1):
+        print(f"{i}. {result['source']} ({result['score']})")
+        print(result["text"][:250])
         print("-" * 60)

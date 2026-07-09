@@ -1,4 +1,9 @@
-from app.agent.finance_agent import run_agent_query
+from app.agent.finance_agent import (
+    _try_local_emi_fallback,
+    _try_local_invoice_fallback,
+    _try_local_knowledge_fallback,
+    run_agent_query,
+)
 
 
 def test_run_agent_query_returns_fallback_on_runtime_error(monkeypatch):
@@ -7,6 +12,77 @@ def test_run_agent_query_returns_fallback_on_runtime_error(monkeypatch):
 
     monkeypatch.setattr("app.agent.finance_agent.agent.run_sync", raise_runtime_error)
 
-    response = run_agent_query("Calculate EMI for principal 800000, rate 10.5%, tenure 60 months.")
+    response = run_agent_query(
+        "Calculate EMI for principal 800000, rate 10.5%, tenure 60 months."
+    )
 
-    assert "unable" in response.lower() or "emi" in response.lower()
+    assert "monthly emi" in response.answer.lower()
+    assert "17" in response.answer
+    assert "EMI calculator" in response.tools_used
+
+
+def test_run_agent_query_returns_fallback_on_model_http_error(monkeypatch):
+    from pydantic_ai.exceptions import ModelHTTPError
+
+    def raise_quota_error(*args, **kwargs):
+        raise ModelHTTPError(
+            429,
+            "gemini-2.5-flash",
+            {"error": {"code": 429, "message": "quota exceeded"}},
+        )
+
+    monkeypatch.setattr("app.agent.finance_agent.agent.run_sync", raise_quota_error)
+    monkeypatch.setattr(
+        "app.agent.finance_agent.hybrid_search",
+        lambda *_args, **_kwargs: [
+            {
+                "source": "expense-policy.md",
+                "text": "Meal reimbursement during travel is capped at 75 USD per day.",
+                "score": 1.0,
+            }
+        ],
+    )
+
+    response = run_agent_query("What is the meal reimbursement limit for travel?")
+
+    assert "expense-policy" in response.answer.lower() or "reimbursement" in response.answer.lower()
+    assert response.sources == ["expense-policy.md"]
+    assert "Policy search (RAG)" in response.tools_used
+
+
+def test_local_emi_fallback_parses_query():
+    response = _try_local_emi_fallback(
+        "Calculate EMI for principal 800000, rate 10.5%, tenure 60 months."
+    )
+
+    assert response is not None
+    assert "Monthly EMI" in response.answer
+    assert response.tools_used == ["EMI calculator"]
+
+
+def test_local_invoice_fallback_finds_invoice():
+    response = _try_local_invoice_fallback("What is the status of invoice INV-0001?")
+
+    assert response is not None
+    assert "INV-0001" in response.answer
+    assert "BrightPrint" in response.answer
+    assert response.tools_used == ["Invoice lookup"]
+
+
+def test_local_knowledge_fallback_returns_sources(monkeypatch):
+    monkeypatch.setattr(
+        "app.agent.finance_agent.hybrid_search",
+        lambda *_args, **_kwargs: [
+            {
+                "source": "expense-policy.md",
+                "text": "Personal gym memberships are not reimbursable business expenses.",
+                "score": 1.0,
+            }
+        ],
+    )
+
+    response = _try_local_knowledge_fallback("Can I expense a personal gym membership?")
+
+    assert response is not None
+    assert response.sources == ["expense-policy.md"]
+    assert "Policy search (RAG)" in response.tools_used

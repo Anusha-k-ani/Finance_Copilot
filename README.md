@@ -1,0 +1,104 @@
+# NovaLedger Finance Copilot
+
+An AI-powered finance assistant for **NovaLedger Inc.** (fictional company). It answers finance FAQs, explains expense policies, calculates loan EMI, and looks up invoice status using a hybrid RAG pipeline and deterministic tools.
+
+> **Educational demo only** — not financial, tax, or investment advice.
+
+## Features
+
+- Chat-based finance assistant (Gemini via Pydantic AI)
+- Multi-thread conversation history (persisted in `chat_history.json`)
+- Hybrid search over company knowledge base (FAISS + BM25)
+- EMI calculator and invoice lookup tools
+- Local fallbacks when the AI model is unavailable
+- **Sources panel** and **Tools used** badges on assistant replies
+
+## Quick Start
+
+### 1. Install dependencies
+
+```bash
+cd finance_copilot
+uv sync
+```
+
+### 2. Configure API key
+
+```bash
+cp .env.example .env
+# Edit .env and add your GEMINI_API_KEY
+```
+
+### 3. Build the knowledge-base index
+
+```bash
+uv run python scripts/ingest.py
+```
+
+### 4. Run the app
+
+```bash
+uv run streamlit run ui/app.py
+```
+
+Open [http://localhost:8501](http://localhost:8501) in your browser.
+
+### Streamlit toolbar (top-right)
+
+When running locally, Streamlit shows its own controls in the **top-right corner** (not part of our app code):
+
+| Control | What it does |
+|---|---|
+| **Running** + spinner | App is live and processing |
+| **Stop** | Stops the current script run (e.g. mid-answer) |
+| **Deploy** | Opens Streamlit Community Cloud to host the app online |
+
+These appear automatically when you run `streamlit run ui/app.py`. Keep them visible for demos and assignment review.
+
+## Project Structure
+
+```
+finance_copilot/
+├── app/
+│   ├── agent/finance_agent.py   # AI agent and tool functions
+│   ├── rag/hybrid_search.py     # FAISS + BM25 retrieval
+│   └── schemas/data_models.py   # Pydantic models
+├── data/
+│   ├── kb/                      # Markdown knowledge base
+│   └── structured/              # Invoices, expenses, vendors (JSON)
+├── scripts/
+│   ├── ingest.py                # Build FAISS index from KB docs
+│   └── generate_synthetic_data.py
+├── ui/
+│   ├── app.py                   # Streamlit frontend
+│   └── chat_store.py            # Conversation persistence
+└── tests/
+```
+
+## Self-check prompts
+
+Use these prompts to verify the copilot end-to-end:
+
+1. "Explain the difference between CAPEX and OPEX according to our policy."
+2. "Calculate EMI for principal 800000, rate 10.5%, tenure 60 months."
+3. "Is invoice INV-0001 paid or overdue?"
+4. "Can I expense a personal gym membership?"
+
+These are also available as quick-start buttons in the chat UI.
+
+## Example queries
+
+- "What is the meal reimbursement limit for travel?"
+- "What is the status of invoice INV-0001?"
+
+## Tests
+
+```bash
+PYTHONPATH=. uv run pytest -q tests/
+```
+
+## Tech Stack
+
+- Python 3.13, Streamlit, Pydantic AI
+- FAISS, BM25, sentence-transformers for hybrid RAG
+- Google Gemini 2.5 Flash
