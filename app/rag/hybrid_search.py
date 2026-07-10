@@ -1,15 +1,24 @@
-import os
 import pickle
 from functools import lru_cache
 from pathlib import Path
 
+import faiss
+import numpy as np
 from rank_bm25 import BM25Okapi
+from sentence_transformers import SentenceTransformer
 
 STORE_DIR = Path(__file__).resolve().parent / "store"
 
 
 @lru_cache(maxsize=1)
-def _get_documents_and_bm25():
+def _get_model() -> SentenceTransformer:
+    return SentenceTransformer("all-MiniLM-L6-v2")
+
+
+@lru_cache(maxsize=1)
+def _get_index_and_documents():
+    index = faiss.read_index(str(STORE_DIR / "finance.index"))
+
     with open(STORE_DIR / "documents.pkl", "rb") as file:
         documents = pickle.load(file)
 
@@ -17,30 +26,19 @@ def _get_documents_and_bm25():
     tokenized_corpus = [doc.lower().split() for doc in corpus]
     bm25 = BM25Okapi(tokenized_corpus)
 
-    return documents, bm25
-
-
-def _semantic_search(query: str, top_k: int) -> dict[int, float]:
-    if os.getenv("RAG_MODE", "hybrid").lower() == "bm25":
-        return {}
-
-    try:
-        import faiss
-        import numpy as np
-        from sentence_transformers import SentenceTransformer
-    except ImportError:
-        return {}
-
-    index = faiss.read_index(str(STORE_DIR / "finance.index"))
-    model = SentenceTransformer("all-MiniLM-L6-v2")
-    query_embedding = model.encode([query], convert_to_numpy=True).astype("float32")
-    distances, indices = index.search(query_embedding, top_k)
-
-    return {int(idx): float(score) for score, idx in zip(distances[0], indices[0])}
+    return index, documents, bm25
 
 
 def hybrid_search(query: str, top_k: int = 5):
-    documents, bm25 = _get_documents_and_bm25()
+    index, documents, bm25 = _get_index_and_documents()
+    model = _get_model()
+
+    query_embedding = model.encode([query], convert_to_numpy=True).astype("float32")
+    distances, indices = index.search(query_embedding, top_k)
+
+    semantic_results = {}
+    for score, idx in zip(distances[0], indices[0]):
+        semantic_results[idx] = float(score)
 
     tokenized_query = query.lower().split()
     bm25_scores = bm25.get_scores(tokenized_query)
@@ -51,21 +49,19 @@ def hybrid_search(query: str, top_k: int = 5):
         if score > 0
     }
 
-    semantic_results = _semantic_search(query, top_k)
+    combined = {}
 
-    if not semantic_results:
-        ranked = sorted(keyword_results.items(), key=lambda x: x[1], reverse=True)[:top_k]
-    else:
-        combined = {}
-        for idx in set(semantic_results.keys()).union(keyword_results.keys()):
-            semantic_score = semantic_results.get(idx, 1000.0)
-            keyword_score = keyword_results.get(idx, 0.0)
-            combined[idx] = keyword_score - (semantic_score / 100)
-        ranked = sorted(combined.items(), key=lambda x: x[1], reverse=True)[:top_k]
+    for idx in set(semantic_results.keys()).union(keyword_results.keys()):
+        semantic_score = semantic_results.get(idx, 1000.0)
+        keyword_score = keyword_results.get(idx, 0.0)
+
+        combined[idx] = keyword_score - (semantic_score / 100)
+
+    ranked = sorted(combined.items(), key=lambda x: x[1], reverse=True)
 
     results = []
 
-    for idx, score in ranked:
+    for idx, score in ranked[:top_k]:
         results.append(
             {
                 "source": documents[idx]["source"],

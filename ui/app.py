@@ -9,13 +9,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 os.chdir(ROOT_DIR)
 
-st.set_page_config(
-    page_title="NovaLedger Finance Copilot",
-    page_icon="💰",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
+from app.agent.finance_agent import run_agent_query
 from ui.chat_store import (
     create_chat,
     delete_chat,
@@ -27,12 +21,12 @@ from ui.chat_store import (
     save_last_active_chat,
 )
 
-
-@st.cache_resource
-def _load_run_agent_query():
-    from app.agent.finance_agent import run_agent_query
-
-    return run_agent_query
+st.set_page_config(
+    page_title="NovaLedger Finance Copilot",
+    page_icon="💰",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
 
 st.markdown(
     """
@@ -853,7 +847,7 @@ if user_query:
         active_chat["title"] = user_query[:40] + ("…" if len(user_query) > 40 else "")
 
     with st.spinner("Thinking…"):
-        response = _load_run_agent_query()(user_query)
+        response = run_agent_query(user_query)
 
     messages.append(
         {

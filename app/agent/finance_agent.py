@@ -1,6 +1,7 @@
 import json
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor
 from importlib import import_module
 from pathlib import Path
 
@@ -13,26 +14,12 @@ except ModuleNotFoundError:  # pragma: no cover - optional runtime dependency
     Agent = None
     ModelHTTPError = None
 
+try:
+    from app.rag.hybrid_search import hybrid_search
+except Exception:  # pragma: no cover - optional dependency fallback
+    hybrid_search = None
+
 from app.schemas.data_models import ChatResponse, EmiCalculationOutput
-
-_hybrid_search = None
-_hybrid_search_checked = False
-
-
-def _get_hybrid_search():
-    global _hybrid_search, _hybrid_search_checked
-    if _hybrid_search_checked:
-        return _hybrid_search
-
-    _hybrid_search_checked = True
-    try:
-        from app.rag.hybrid_search import hybrid_search
-
-        _hybrid_search = hybrid_search
-    except Exception:  # pragma: no cover - optional dependency fallback
-        _hybrid_search = None
-
-    return _hybrid_search
 
 
 load_dotenv()
@@ -72,7 +59,23 @@ Important rules:
 - Never invent invoice details.
 - Format every answer clearly: start with a direct 1–2 sentence summary, then use bullet points or short paragraphs for details.
 - Do not cram the full answer into a single line.
+- For greetings (e.g. "hi", "hello"), reply briefly and professionally: welcome the user, state your role, and invite a finance-related question. Do not search the knowledge base for greetings.
 """
+
+_GREETING_PATTERN = re.compile(
+    r"^(?:hi|hello|hey|hiya|howdy|greetings|good\s+(?:morning|afternoon|evening))"
+    r"(?:\s+there|\s+team|\s+everyone|\s+novaledger)?[\s!.?]*$",
+    re.IGNORECASE,
+)
+
+_WELCOME_MESSAGE = (
+    "Hello, and welcome to **NovaLedger Finance Copilot**.\n\n"
+    "I can help with company finance topics such as expense policies, "
+    "EMI calculations, and invoice status checks.\n\n"
+    "How may I assist you today?"
+)
+
+_agent_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="finance-agent")
 
 
 def _has_google_api_key() -> bool:
@@ -90,29 +93,11 @@ def _create_agent():
         return _UnavailableAgent()
 
 
-_agent = None
-_agent_tools_registered = False
-
-
-def _get_agent():
-    global _agent, _agent_tools_registered
-
-    if _agent is None:
-        _agent = _create_agent()
-
-    if not _agent_tools_registered and not isinstance(_agent, _UnavailableAgent):
-        global search_knowledge_base, calculate_emi, lookup_invoice
-        search_knowledge_base = _agent.tool_plain(search_knowledge_base)
-        calculate_emi = _agent.tool_plain(calculate_emi)
-        lookup_invoice = _agent.tool_plain(lookup_invoice)
-        _agent_tools_registered = True
-
-    return _agent
+agent = _create_agent()
 
 
 def search_knowledge_base(query: str) -> dict:
     """Search company finance documents using hybrid RAG."""
-    hybrid_search = _get_hybrid_search()
     if hybrid_search is None:
         return {
             "sources": [],
@@ -166,6 +151,12 @@ def lookup_invoice(invoice_id: str) -> dict:
     return {"error": "Invoice not found"}
 
 
+if agent is not None:
+    search_knowledge_base = agent.tool_plain(search_knowledge_base)
+    calculate_emi = agent.tool_plain(calculate_emi)
+    lookup_invoice = agent.tool_plain(lookup_invoice)
+
+
 def _extract_agent_metadata(result) -> tuple[list[str], list[str]]:
     """Read tool calls from a pydantic-ai run result."""
     tools_used: list[str] = []
@@ -193,6 +184,34 @@ def _extract_agent_metadata(result) -> tuple[list[str], list[str]]:
                         sources.append(source)
 
     return sources, tools_used
+
+
+def _is_greeting(user_query: str) -> bool:
+    normalized = re.sub(r"[^\w\s']", " ", user_query.lower()).strip()
+    normalized = re.sub(r"\s+", " ", normalized)
+    if not normalized:
+        return False
+    if _GREETING_PATTERN.match(normalized):
+        return True
+    words = normalized.split()
+    return len(words) <= 3 and words[0] in {"hi", "hello", "hey", "howdy"}
+
+
+def _try_greeting_response(user_query: str) -> ChatResponse | None:
+    if not _is_greeting(user_query):
+        return None
+    return ChatResponse(answer=_WELCOME_MESSAGE)
+
+
+def _looks_like_finance_question(user_query: str) -> bool:
+    lowered = user_query.lower()
+    finance_hints = (
+        "invoice", "emi", "expense", "policy", "budget", "reimburs",
+        "capex", "opex", "paid", "overdue", "loan", "rate", "principal",
+        "travel", "meal", "finance", "inv-", "tenure", "gym", "membership",
+        "guideline", "faq", "glossary", "vendor", "payment", "tax",
+    )
+    return any(hint in lowered for hint in finance_hints)
 
 
 def _try_local_emi_fallback(user_query: str) -> ChatResponse | None:
@@ -319,7 +338,9 @@ def _extract_relevant_sentences(text: str, query: str, max_sentences: int = 2) -
 
 def _try_local_knowledge_fallback(user_query: str) -> ChatResponse | None:
     """Return top knowledge-base snippets when the remote model is unavailable."""
-    hybrid_search = _get_hybrid_search()
+    if _is_greeting(user_query) or not _looks_like_finance_question(user_query):
+        return None
+
     if hybrid_search is None:
         return None
 
@@ -358,6 +379,7 @@ def _try_local_knowledge_fallback(user_query: str) -> ChatResponse | None:
 
 def _local_fallback_response(user_query: str) -> ChatResponse:
     for handler in (
+        _try_greeting_response,
         _try_local_emi_fallback,
         _try_local_invoice_fallback,
         _try_local_knowledge_fallback,
@@ -375,14 +397,32 @@ def _local_fallback_response(user_query: str) -> ChatResponse:
     )
 
 
+def _is_async_loop_error(exc: BaseException) -> bool:
+    if not isinstance(exc, RuntimeError):
+        return False
+    message = str(exc)
+    return (
+        "Event loop is closed" in message
+        or "bound to a different event loop" in message
+        or "AI runtime is unavailable" in message
+    )
+
+
+def _call_agent_sync(user_query: str):
+    return agent.run_sync(user_query)
+
+
 def run_agent_query(user_query: str) -> ChatResponse:
     """Execute the finance agent and return a structured response."""
-    agent = _get_agent()
+    greeting = _try_greeting_response(user_query)
+    if greeting is not None:
+        return greeting
+
     if isinstance(agent, _UnavailableAgent):
         return _local_fallback_response(user_query)
 
     try:
-        result = agent.run_sync(user_query)
+        result = _agent_executor.submit(_call_agent_sync, user_query).result()
         sources, tools_used = _extract_agent_metadata(result)
         return ChatResponse(
             answer=str(getattr(result, "output", result)),
@@ -392,9 +432,7 @@ def run_agent_query(user_query: str) -> ChatResponse:
     except Exception as exc:
         if ModelHTTPError is not None and isinstance(exc, ModelHTTPError):
             return _local_fallback_response(user_query)
-        if isinstance(exc, RuntimeError) and (
-            "Event loop is closed" in str(exc) or "AI runtime is unavailable" in str(exc)
-        ):
+        if _is_async_loop_error(exc):
             return _local_fallback_response(user_query)
         if isinstance(exc, RuntimeError):
             raise
@@ -405,7 +443,6 @@ if __name__ == "__main__":
     import asyncio
 
     async def main() -> None:
-        agent = _get_agent()
         if isinstance(agent, _UnavailableAgent):
             print("AI runtime is not available in this environment.")
             return

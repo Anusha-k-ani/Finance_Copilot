@@ -1,4 +1,4 @@
-# Free tier Render deps (512 MB) — BM25 keyword search, no PyTorch.
+# Free tier (512 MB) — no PyTorch. Policy search uses BM25 keyword matching.
 numpy>=2.5.1
 pydantic>=2.13.4
 pydantic-ai>=2.7.0

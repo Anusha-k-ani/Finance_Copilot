@@ -82,16 +82,19 @@ Create a **Web Service** and use:
 
 Add `GEMINI_API_KEY` under **Environment**.
 
-Configured for **Render Free tier (512 MB)** — uses BM25 keyword search instead of PyTorch embeddings. Gemini chat, EMI, and invoice lookup work the same as local.
+Configured for **Render Free tier (512 MB)** only.
 
 | Setting | Value |
 |---|---|
 | **Instance type** | Free |
 | **Build Command** | `pip install -r requirements-render.txt` |
 | **Start Command** | `bash scripts/start_render.sh` |
-| **Do NOT use** | `uv run streamlit ...` |
 | **Python Version** | `3.13.0` |
 | **Environment** | `RAG_MODE=bm25`, `GEMINI_API_KEY=...` |
+
+**Do NOT use** `uv run streamlit ...` as Start Command.
+
+On Free tier, policy search uses BM25 keyword matching (no PyTorch embeddings). Chat, EMI, and invoice lookup work the same as local. Local dev still uses full hybrid RAG via `uv sync`.
 
 ## Project Structure
 
