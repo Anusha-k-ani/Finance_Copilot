@@ -80,14 +80,25 @@ Create a **Web Service** and use:
 
 Add `GEMINI_API_KEY` under **Environment**.
 
-> **Important:** To run like local (full hybrid RAG + Gemini + Streamlit), use the **Starter** plan (2 GB RAM). The **Free** plan (512 MB) runs out of memory loading PyTorch and sentence-transformers.
+### Free tier (default)
 
-| Render setting | Value |
+Uses `requirements-render.txt` + `RAG_MODE=bm25` — fits 512 MB RAM. Policy search uses keyword matching; Gemini chat, EMI, and invoice lookup work the same as local.
+
+| Setting | Value |
 |---|---|
-| **Instance type** | Starter (2 GB RAM) or higher |
 | **Build Command** | `pip install -r requirements-render.txt` |
 | **Start Command** | `bash scripts/start_render.sh` |
 | **Do NOT use** | `uv run streamlit ...` |
+
+### Full local parity (Starter plan, 2 GB+)
+
+For hybrid semantic + keyword RAG like local:
+
+| Setting | Value |
+|---|---|
+| **Instance type** | Starter or higher |
+| **Build Command** | `pip install -r requirements-render-full.txt` |
+| **Environment** | `RAG_MODE=hybrid` |
 
 ## Project Structure
 

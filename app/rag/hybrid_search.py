@@ -20,15 +20,23 @@ def _get_documents_and_bm25():
     return documents, bm25
 
 
-@lru_cache(maxsize=1)
-def _get_semantic_index():
-    import faiss
-    import numpy as np
-    from sentence_transformers import SentenceTransformer
+def _semantic_search(query: str, top_k: int) -> dict[int, float]:
+    if os.getenv("RAG_MODE", "hybrid").lower() == "bm25":
+        return {}
+
+    try:
+        import faiss
+        import numpy as np
+        from sentence_transformers import SentenceTransformer
+    except ImportError:
+        return {}
 
     index = faiss.read_index(str(STORE_DIR / "finance.index"))
     model = SentenceTransformer("all-MiniLM-L6-v2")
-    return index, model, np
+    query_embedding = model.encode([query], convert_to_numpy=True).astype("float32")
+    distances, indices = index.search(query_embedding, top_k)
+
+    return {int(idx): float(score) for score, idx in zip(distances[0], indices[0])}
 
 
 def hybrid_search(query: str, top_k: int = 5):
@@ -43,28 +51,21 @@ def hybrid_search(query: str, top_k: int = 5):
         if score > 0
     }
 
-    semantic_results = {}
-    if os.getenv("RAG_MODE", "hybrid").lower() != "bm25":
-        index, model, np = _get_semantic_index()
-        query_embedding = model.encode([query], convert_to_numpy=True).astype("float32")
-        distances, indices = index.search(query_embedding, top_k)
+    semantic_results = _semantic_search(query, top_k)
 
-        for score, idx in zip(distances[0], indices[0]):
-            semantic_results[int(idx)] = float(score)
-
-    combined = {}
-
-    for idx in set(semantic_results.keys()).union(keyword_results.keys()):
-        semantic_score = semantic_results.get(idx, 1000.0)
-        keyword_score = keyword_results.get(idx, 0.0)
-
-        combined[idx] = keyword_score - (semantic_score / 100)
-
-    ranked = sorted(combined.items(), key=lambda x: x[1], reverse=True)
+    if not semantic_results:
+        ranked = sorted(keyword_results.items(), key=lambda x: x[1], reverse=True)[:top_k]
+    else:
+        combined = {}
+        for idx in set(semantic_results.keys()).union(keyword_results.keys()):
+            semantic_score = semantic_results.get(idx, 1000.0)
+            keyword_score = keyword_results.get(idx, 0.0)
+            combined[idx] = keyword_score - (semantic_score / 100)
+        ranked = sorted(combined.items(), key=lambda x: x[1], reverse=True)[:top_k]
 
     results = []
 
-    for idx, score in ranked[:top_k]:
+    for idx, score in ranked:
         results.append(
             {
                 "source": documents[idx]["source"],
