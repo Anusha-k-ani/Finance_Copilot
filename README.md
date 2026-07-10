@@ -2,6 +2,8 @@
 
 An AI-powered finance assistant for **NovaLedger Inc.** (fictional company). It answers finance FAQs, explains expense policies, calculates loan EMI, and looks up invoice status using a hybrid RAG pipeline and deterministic tools.
 
+Here is on-live deployed link: https://financecopilot-j9xmjczbwusebn38kcu3zm.streamlit.app/
+
 > **Educational demo only** — not financial, tax, or investment advice.
 
 ## Features
