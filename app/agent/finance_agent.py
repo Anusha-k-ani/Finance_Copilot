@@ -13,12 +13,26 @@ except ModuleNotFoundError:  # pragma: no cover - optional runtime dependency
     Agent = None
     ModelHTTPError = None
 
-try:
-    from app.rag.hybrid_search import hybrid_search
-except Exception:  # pragma: no cover - optional dependency fallback
-    hybrid_search = None
-
 from app.schemas.data_models import ChatResponse, EmiCalculationOutput
+
+_hybrid_search = None
+_hybrid_search_checked = False
+
+
+def _get_hybrid_search():
+    global _hybrid_search, _hybrid_search_checked
+    if _hybrid_search_checked:
+        return _hybrid_search
+
+    _hybrid_search_checked = True
+    try:
+        from app.rag.hybrid_search import hybrid_search
+
+        _hybrid_search = hybrid_search
+    except Exception:  # pragma: no cover - optional dependency fallback
+        _hybrid_search = None
+
+    return _hybrid_search
 
 
 load_dotenv()
@@ -81,6 +95,7 @@ agent = _create_agent()
 
 def search_knowledge_base(query: str) -> dict:
     """Search company finance documents using hybrid RAG."""
+    hybrid_search = _get_hybrid_search()
     if hybrid_search is None:
         return {
             "sources": [],
@@ -293,6 +308,7 @@ def _extract_relevant_sentences(text: str, query: str, max_sentences: int = 2) -
 
 def _try_local_knowledge_fallback(user_query: str) -> ChatResponse | None:
     """Return top knowledge-base snippets when the remote model is unavailable."""
+    hybrid_search = _get_hybrid_search()
     if hybrid_search is None:
         return None
 

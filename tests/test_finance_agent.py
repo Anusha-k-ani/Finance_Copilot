@@ -33,8 +33,8 @@ def test_run_agent_query_returns_fallback_on_model_http_error(monkeypatch):
 
     monkeypatch.setattr("app.agent.finance_agent.agent.run_sync", raise_quota_error)
     monkeypatch.setattr(
-        "app.agent.finance_agent.hybrid_search",
-        lambda *_args, **_kwargs: [
+        "app.agent.finance_agent._get_hybrid_search",
+        lambda: lambda *_args, **_kwargs: [
             {
                 "source": "expense-policy.md",
                 "text": "Meal reimbursement during travel is capped at 75 USD per day.",
@@ -71,8 +71,8 @@ def test_local_invoice_fallback_finds_invoice():
 
 def test_local_knowledge_fallback_returns_sources(monkeypatch):
     monkeypatch.setattr(
-        "app.agent.finance_agent.hybrid_search",
-        lambda *_args, **_kwargs: [
+        "app.agent.finance_agent._get_hybrid_search",
+        lambda: lambda *_args, **_kwargs: [
             {
                 "source": "expense-policy.md",
                 "text": "Personal gym memberships are not reimbursable business expenses.",
