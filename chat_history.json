@@ -7,76 +7,35 @@
     "title": "New Chat",
     "messages": []
   },
-  "dc312202": {
-    "title": "Explain the difference between CAPEX and\u2026",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Explain the difference between CAPEX and OPEX according to our policy."
-      },
-      {
-        "role": "assistant",
-        "content": "Here is what the NovaLedger finance documents say:\n\n**employee-finance-faq.md**\n- What is the difference between CAPEX and OPEX?\n- CAPEX refers to long-term investments such as equipment or major software systems, while OPEX includes day-to-day operating expenses such as salaries, subscriptions, travel, and utilities.\n\n**finance-glossary.md**\n- OPEX (Operating Expenses) Daily business operating costs such as salaries, rent, utilities, and subscriptions.\n- CAPEX (Capital Expenditure) Money spent to acquire or improve long-term assets such as buildings, equipment, or software systems.\n\n_Educational summary from the knowledge base. Refer to the full policy document for complete details._",
-        "sources": [
-          "budget-guidelines.md",
-          "employee-finance-faq.md",
-          "finance-glossary.md"
-        ],
-        "tools_used": [
-          "Policy search (RAG)"
-        ]
-      },
-      {
-        "role": "user",
-        "content": "EMI for \u20b98L at 10.5% / 60 months"
-      },
-      {
-        "role": "assistant",
-        "content": "Here is what the NovaLedger finance documents say:\n\n**finance-glossary.md**\n- NovaLedger Inc. Finance Glossary\nThis glossary defines common financial and accounting terms used throughout NovaLedger Inc.'s finance policies and internal documentation.\n1. APR (Annual Percentage Rate)\nThe yearly cost of borrowing money expressed as a percentage.\n2.\n\n**expense-policy.md**\n- upporting notes when required\nScreenshots of payment confirmations are accepted only for approved online purchases.\n---\nApproval Limits\nThe following approval limits apply throughout NovaLedger Inc.\n| Expense Amount | Required Approval             |\n| -------------- |\u2026\n\n_Educational summary from the knowledge base. Refer to the full policy document for complete details._",
-        "sources": [
-          "expense-policy.md",
-          "finance-glossary.md"
-        ],
-        "tools_used": [
-          "Policy search (RAG)"
-        ]
-      },
-      {
-        "role": "user",
-        "content": "EMI for \u20b98L at 10.5% / 60 months"
-      },
-      {
-        "role": "assistant",
-        "content": "Here is what the NovaLedger finance documents say:\n\n**finance-glossary.md**\n- NovaLedger Inc. Finance Glossary\nThis glossary defines common financial and accounting terms used throughout NovaLedger Inc.'s finance policies and internal documentation.\n1. APR (Annual Percentage Rate)\nThe yearly cost of borrowing money expressed as a percentage.\n2.\n\n**expense-policy.md**\n- upporting notes when required\nScreenshots of payment confirmations are accepted only for approved online purchases.\n---\nApproval Limits\nThe following approval limits apply throughout NovaLedger Inc.\n| Expense Amount | Required Approval             |\n| -------------- |\u2026\n\n_Educational summary from the knowledge base. Refer to the full policy document for complete details._",
-        "sources": [
-          "expense-policy.md",
-          "finance-glossary.md"
-        ],
-        "tools_used": [
-          "Policy search (RAG)"
-        ]
-      }
-    ]
-  },
-  "5f94aac6": {
-    "title": "Calculate EMI for principal 800000, rate\u2026",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Calculate EMI for principal 800000, rate 10.5%, tenure 60 months."
-      },
-      {
-        "role": "assistant",
-        "content": "**EMI calculation**\n\n- **Monthly EMI:** 17,195.12\n- **Total payment:** 1,031,707.22\n- **Total interest:** 231,707.22",
-        "sources": [],
-        "tools_used": [
-          "EMI calculator"
-        ]
-      }
-    ]
-  },
   "03eb842a": {
     "title": "New Chat",
     "messages": []
+  },
+  "62d6a434": {
+    "title": "Is invoice INV-0001 paid or overdue?",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Is invoice INV-0001 paid or overdue?"
+      },
+      {
+        "role": "assistant",
+        "content": "Invoice **INV-0001** from **BrightPrint** is **overdue**.\n\n**Details**\n- **Amount:** 6,290.57 USD\n- **Issue date:** 2026-05-26\n- **Due date:** 2026-06-22\n- **Status:** Overdue",
+        "sources": [],
+        "tools_used": [
+          "Invoice lookup"
+        ]
+      },
+      {
+        "role": "user",
+        "content": "Hi"
+      },
+      {
+        "role": "assistant",
+        "content": "Hello, and welcome to **NovaLedger Finance Copilot**.\n\nI can help with company finance topics such as expense policies, EMI calculations, and invoice status checks.\n\nHow may I assist you today?",
+        "sources": [],
+        "tools_used": []
+      }
+    ]
   }
 }

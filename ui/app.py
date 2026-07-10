@@ -143,6 +143,27 @@ st.markdown(
         background: #e0e0e0 !important;
     }
 
+    /* Active chat in history — blue highlight inside expander, not white-on-white */
+    [data-testid="stSidebar"] [data-testid="stExpander"] .stButton > button[kind="primary"],
+    [data-testid="stSidebar"] [data-testid="stExpanderDetails"] .stButton > button[kind="primary"] {
+        background: #1e3a5f !important;
+        border: 1px solid #2d5a8e !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+        text-align: left !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stExpander"] .stButton > button[kind="primary"] *,
+    [data-testid="stSidebar"] [data-testid="stExpanderDetails"] .stButton > button[kind="primary"] * {
+        color: #ffffff !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stExpander"] .stButton > button[kind="primary"]:hover,
+    [data-testid="stSidebar"] [data-testid="stExpanderDetails"] .stButton > button[kind="primary"]:hover {
+        background: #2d5a8e !important;
+        border-color: #3d6fa8 !important;
+    }
+
     [data-testid="stSidebar"] .stButton > button.chat-active {
         background: #1e3a5f !important;
         border-color: #2d5a8e !important;
@@ -497,7 +518,8 @@ st.markdown(
     }
 
     [data-testid="stSidebar"] .streamlit-expanderContent,
-    [data-testid="stSidebar"] [data-testid="stExpander"] details[open] > div {
+    [data-testid="stSidebar"] [data-testid="stExpander"] details[open] > div,
+    [data-testid="stSidebar"] [data-testid="stExpanderDetails"] {
         background: #212121 !important;
         border: 1px solid #404040 !important;
         border-top: none !important;
