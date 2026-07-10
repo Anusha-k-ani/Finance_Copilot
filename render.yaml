@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: finance-copilot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: bash scripts/start_render.sh
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.0"
+      - key: GEMINI_API_KEY
+        sync: false

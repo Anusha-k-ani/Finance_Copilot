@@ -55,6 +55,32 @@ When running locally, Streamlit shows its own controls in the **top-right corner
 
 These appear automatically when you run `streamlit run ui/app.py`. Keep them visible for demos and assignment review.
 
+## Deploy on Render
+
+This repo includes a `render.yaml` blueprint. Streamlit must listen on Render's `$PORT` at `0.0.0.0` (not `localhost:8501`).
+
+### Option A: Blueprint (recommended)
+
+1. Push this repo to GitHub.
+2. In [Render](https://render.com), choose **New → Blueprint** and connect the repo.
+3. Set `GEMINI_API_KEY` when prompted.
+4. Deploy.
+
+### Option B: Manual web service
+
+Create a **Web Service** and use:
+
+| Setting | Value |
+|---|---|
+| **Build Command** | `pip install -r requirements-render.txt` |
+| **Start Command** | `bash scripts/start_render.sh` |
+| **Python Version** | `3.13.0` |
+| **Health Check Path** | `/_stcore/health` |
+
+Add `GEMINI_API_KEY` under **Environment**.
+
+> **Note:** The free Render plan has limited RAM. This app uses PyTorch and sentence-transformers for RAG, so if the service crashes on startup, upgrade to a plan with at least 2 GB RAM or disable RAG-heavy queries until upgraded.
+
 ## Project Structure
 
 ```

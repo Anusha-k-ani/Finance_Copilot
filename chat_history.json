@@ -1,34 +1,13 @@
 {
-  "78a29718": {
-    "title": "Calculate EMI for principal 800000, rate\u2026",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Calculate EMI for principal 800000, rate 10.5%, tenure 60 months."
-      },
-      {
-        "role": "assistant",
-        "content": "**EMI calculation**\n\n- **Monthly EMI:** 17,195.12\n- **Total payment:** 1,031,707.22\n- **Total interest:** 231,707.22"
-      },
-      {
-        "role": "user",
-        "content": "what are the budgets"
-      },
-      {
-        "role": "assistant",
-        "content": "Here is what the NovaLedger finance documents say:\n\n**budget-guidelines.md**\n- paigns * Hiring requirements Budgets should be realistic, data-driven, and aligned with the company's strategic objectives.\n- --- Quarterly Budget Reviews Budgets are reviewed at the end of every quarter.\n\n_Educational summary from the knowledge base. Refer to the full policy document for complete details._"
-      },
-      {
-        "role": "user",
-        "content": "breifly explain the policy"
-      },
-      {
-        "role": "assistant",
-        "content": "Here is what the NovaLedger finance documents say:\n\n**expense-policy.md**\n- --- Policy Review The Finance Department reviews this policy annually to ensure it reflects company operations, budgeting practices, and regulatory expectations.\n- Following this policy helps NovaLedger Inc.\n\n_Educational summary from the knowledge base. Refer to the full policy document for complete details._"
-      }
-    ]
+  "9d3073e7": {
+    "title": "New Chat",
+    "messages": []
   },
-  "dbefdeeb": {
+  "9ef4f5c1": {
+    "title": "New Chat",
+    "messages": []
+  },
+  "dc312202": {
     "title": "Explain the difference between CAPEX and\u2026",
     "messages": [
       {
@@ -46,40 +25,40 @@
         "tools_used": [
           "Policy search (RAG)"
         ]
-      }
-    ]
-  },
-  "5e2327e0": {
-    "title": "Explain the difference between CAPEX and\u2026",
-    "messages": [
+      },
       {
         "role": "user",
-        "content": "Explain the difference between CAPEX and OPEX according to our policy."
+        "content": "EMI for \u20b98L at 10.5% / 60 months"
       },
       {
         "role": "assistant",
-        "content": "Here is what the NovaLedger finance documents say:\n\n**employee-finance-faq.md**\n- What is the difference between CAPEX and OPEX?\n- CAPEX refers to long-term investments such as equipment or major software systems, while OPEX includes day-to-day operating expenses such as salaries, subscriptions, travel, and utilities.\n\n**finance-glossary.md**\n- OPEX (Operating Expenses) Daily business operating costs such as salaries, rent, utilities, and subscriptions.\n- CAPEX (Capital Expenditure) Money spent to acquire or improve long-term assets such as buildings, equipment, or software systems.\n\n_Educational summary from the knowledge base. Refer to the full policy document for complete details._"
-      }
-    ]
-  },
-  "f203bdf0": {
-    "title": "Is invoice INV-0001 paid or overdue?",
-    "messages": [
+        "content": "Here is what the NovaLedger finance documents say:\n\n**finance-glossary.md**\n- NovaLedger Inc. Finance Glossary\nThis glossary defines common financial and accounting terms used throughout NovaLedger Inc.'s finance policies and internal documentation.\n1. APR (Annual Percentage Rate)\nThe yearly cost of borrowing money expressed as a percentage.\n2.\n\n**expense-policy.md**\n- upporting notes when required\nScreenshots of payment confirmations are accepted only for approved online purchases.\n---\nApproval Limits\nThe following approval limits apply throughout NovaLedger Inc.\n| Expense Amount | Required Approval             |\n| -------------- |\u2026\n\n_Educational summary from the knowledge base. Refer to the full policy document for complete details._",
+        "sources": [
+          "expense-policy.md",
+          "finance-glossary.md"
+        ],
+        "tools_used": [
+          "Policy search (RAG)"
+        ]
+      },
       {
         "role": "user",
-        "content": "Is invoice INV-0001 paid or overdue?"
+        "content": "EMI for \u20b98L at 10.5% / 60 months"
       },
       {
         "role": "assistant",
-        "content": "Invoice **INV-0001** from **BrightPrint** is **overdue**.\n\n**Details**\n- **Amount:** 6,290.57 USD\n- **Issue date:** 2026-05-25\n- **Due date:** 2026-06-21\n- **Status:** Overdue"
+        "content": "Here is what the NovaLedger finance documents say:\n\n**finance-glossary.md**\n- NovaLedger Inc. Finance Glossary\nThis glossary defines common financial and accounting terms used throughout NovaLedger Inc.'s finance policies and internal documentation.\n1. APR (Annual Percentage Rate)\nThe yearly cost of borrowing money expressed as a percentage.\n2.\n\n**expense-policy.md**\n- upporting notes when required\nScreenshots of payment confirmations are accepted only for approved online purchases.\n---\nApproval Limits\nThe following approval limits apply throughout NovaLedger Inc.\n| Expense Amount | Required Approval             |\n| -------------- |\u2026\n\n_Educational summary from the knowledge base. Refer to the full policy document for complete details._",
+        "sources": [
+          "expense-policy.md",
+          "finance-glossary.md"
+        ],
+        "tools_used": [
+          "Policy search (RAG)"
+        ]
       }
     ]
   },
-  "9d3073e7": {
-    "title": "New Chat",
-    "messages": []
-  },
-  "4de8f3a5": {
+  "5f94aac6": {
     "title": "Calculate EMI for principal 800000, rate\u2026",
     "messages": [
       {
@@ -96,44 +75,7 @@
       }
     ]
   },
-  "3720737b": {
-    "title": "Is invoice INV-0001 paid or overdue?",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Is invoice INV-0001 paid or overdue?"
-      },
-      {
-        "role": "assistant",
-        "content": "Invoice **INV-0001** from **BrightPrint** is **overdue**.\n\n**Details**\n- **Amount:** 6,290.57 USD\n- **Issue date:** 2026-05-25\n- **Due date:** 2026-06-21\n- **Status:** Overdue",
-        "sources": [],
-        "tools_used": [
-          "Invoice lookup"
-        ]
-      }
-    ]
-  },
-  "0ebf283a": {
-    "title": "Can I expense a personal gym membership?",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Can I expense a personal gym membership?"
-      },
-      {
-        "role": "assistant",
-        "content": "Here is what the NovaLedger finance documents say:\n\n**employee-finance-faq.md**\n- Can I expense a personal gym membership?\n- Personal gym memberships are personal expenses and are not reimbursable under company policy.\n\n**expense-policy.md**\n- Example 4 An employee purchases a personal gym membership and submits it as a wellness expense.\n- Result: **Rejected because personal gym memberships are prohibited expenses.\n\n_Educational summary from the knowledge base. Refer to the full policy document for complete details._",
-        "sources": [
-          "employee-finance-faq.md",
-          "expense-policy.md"
-        ],
-        "tools_used": [
-          "Policy search (RAG)"
-        ]
-      }
-    ]
-  },
-  "9ef4f5c1": {
+  "03eb842a": {
     "title": "New Chat",
     "messages": []
   }
