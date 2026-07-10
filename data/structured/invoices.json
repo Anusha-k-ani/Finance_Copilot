@@ -5,8 +5,8 @@
         "amount": 6290.57,
         "currency": "USD",
         "category": "Utilities",
-        "issue_date": "2026-05-25",
-        "due_date": "2026-06-21",
+        "issue_date": "2026-05-26",
+        "due_date": "2026-06-22",
         "status": "Overdue"
     },
     {
@@ -15,8 +15,8 @@
         "amount": 17755.35,
         "currency": "USD",
         "category": "Office Supplies",
-        "issue_date": "2026-05-15",
-        "due_date": "2026-07-08",
+        "issue_date": "2026-05-16",
+        "due_date": "2026-07-09",
         "status": "Overdue"
     },
     {
@@ -25,8 +25,8 @@
         "amount": 23973.11,
         "currency": "USD",
         "category": "Office Supplies",
-        "issue_date": "2026-05-15",
-        "due_date": "2026-07-04",
+        "issue_date": "2026-05-16",
+        "due_date": "2026-07-05",
         "status": "Overdue"
     },
     {
@@ -35,8 +35,8 @@
         "amount": 3321.19,
         "currency": "USD",
         "category": "Office Supplies",
-        "issue_date": "2026-06-06",
-        "due_date": "2026-07-06",
+        "issue_date": "2026-06-07",
+        "due_date": "2026-07-07",
         "status": "Paid"
     },
     {
@@ -45,8 +45,8 @@
         "amount": 13869.47,
         "currency": "USD",
         "category": "IT",
-        "issue_date": "2026-05-17",
-        "due_date": "2026-06-16",
+        "issue_date": "2026-05-18",
+        "due_date": "2026-06-17",
         "status": "Paid"
     },
     {
@@ -55,8 +55,8 @@
         "amount": 22250.84,
         "currency": "USD",
         "category": "Office Supplies",
-        "issue_date": "2026-06-09",
-        "due_date": "2026-07-09",
+        "issue_date": "2026-06-10",
+        "due_date": "2026-07-10",
         "status": "Pending"
     },
     {
@@ -65,8 +65,8 @@
         "amount": 16870.32,
         "currency": "USD",
         "category": "Office Supplies",
-        "issue_date": "2026-05-26",
-        "due_date": "2026-06-25",
+        "issue_date": "2026-05-27",
+        "due_date": "2026-06-26",
         "status": "Paid"
     },
     {
@@ -75,8 +75,8 @@
         "amount": 10123.03,
         "currency": "USD",
         "category": "IT",
-        "issue_date": "2026-06-09",
-        "due_date": "2026-07-09",
+        "issue_date": "2026-06-10",
+        "due_date": "2026-07-10",
         "status": "Paid"
     },
     {
@@ -85,8 +85,8 @@
         "amount": 9526.5,
         "currency": "USD",
         "category": "Office Supplies",
-        "issue_date": "2026-05-04",
-        "due_date": "2026-06-03",
+        "issue_date": "2026-05-05",
+        "due_date": "2026-06-04",
         "status": "Paid"
     },
     {
@@ -95,8 +95,8 @@
         "amount": 18499.04,
         "currency": "USD",
         "category": "Travel",
-        "issue_date": "2026-06-10",
-        "due_date": "2026-07-10",
+        "issue_date": "2026-06-11",
+        "due_date": "2026-07-11",
         "status": "Paid"
     },
     {
@@ -105,8 +105,8 @@
         "amount": 24748.56,
         "currency": "USD",
         "category": "Utilities",
-        "issue_date": "2026-04-21",
-        "due_date": "2026-05-21",
+        "issue_date": "2026-04-22",
+        "due_date": "2026-05-22",
         "status": "Pending"
     },
     {
@@ -115,8 +115,8 @@
         "amount": 6497.15,
         "currency": "USD",
         "category": "Software",
-        "issue_date": "2026-05-22",
-        "due_date": "2026-06-21",
+        "issue_date": "2026-05-23",
+        "due_date": "2026-06-22",
         "status": "Pending"
     },
     {
@@ -125,8 +125,8 @@
         "amount": 2588.53,
         "currency": "USD",
         "category": "Utilities",
-        "issue_date": "2026-05-10",
-        "due_date": "2026-06-09",
+        "issue_date": "2026-05-11",
+        "due_date": "2026-06-10",
         "status": "Pending"
     },
     {
@@ -135,8 +135,8 @@
         "amount": 10495.17,
         "currency": "USD",
         "category": "IT",
-        "issue_date": "2026-05-10",
-        "due_date": "2026-06-09",
+        "issue_date": "2026-05-11",
+        "due_date": "2026-06-10",
         "status": "Paid"
     },
     {
@@ -145,8 +145,8 @@
         "amount": 6919.06,
         "currency": "USD",
         "category": "Utilities",
-        "issue_date": "2026-06-01",
-        "due_date": "2026-07-01",
+        "issue_date": "2026-06-02",
+        "due_date": "2026-07-02",
         "status": "Pending"
     }
 ]

@@ -1,7 +1,12 @@
 import json
 import random
+import sys
 from pathlib import Path
 from datetime import date, timedelta
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT_DIR))
+
 from app.schemas.data_models import Vendor, Invoice, Expense
 
 # Fixed seed for reproducibility

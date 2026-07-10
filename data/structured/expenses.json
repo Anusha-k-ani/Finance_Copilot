@@ -6,7 +6,7 @@
         "amount": 656.94,
         "category": "Training",
         "description": "Expense claim 1",
-        "submitted_date": "2026-06-13",
+        "submitted_date": "2026-06-14",
         "status": "Pending"
     },
     {
@@ -16,7 +16,7 @@
         "amount": 1496.06,
         "category": "Meals",
         "description": "Expense claim 2",
-        "submitted_date": "2026-06-06",
+        "submitted_date": "2026-06-07",
         "status": "Pending"
     },
     {
@@ -26,7 +26,7 @@
         "amount": 1139.78,
         "category": "Travel",
         "description": "Expense claim 3",
-        "submitted_date": "2026-06-29",
+        "submitted_date": "2026-06-30",
         "status": "Pending"
     },
     {
@@ -36,7 +36,7 @@
         "amount": 904.7,
         "category": "Office Supplies",
         "description": "Expense claim 4",
-        "submitted_date": "2026-06-14",
+        "submitted_date": "2026-06-15",
         "status": "Pending"
     },
     {
@@ -46,7 +46,7 @@
         "amount": 395.84,
         "category": "Training",
         "description": "Expense claim 5",
-        "submitted_date": "2026-07-08",
+        "submitted_date": "2026-07-09",
         "status": "Pending"
     },
     {
@@ -56,7 +56,7 @@
         "amount": 1132.54,
         "category": "Software",
         "description": "Expense claim 6",
-        "submitted_date": "2026-07-01",
+        "submitted_date": "2026-07-02",
         "status": "Pending"
     },
     {
@@ -66,7 +66,7 @@
         "amount": 694.24,
         "category": "Software",
         "description": "Expense claim 7",
-        "submitted_date": "2026-06-06",
+        "submitted_date": "2026-06-07",
         "status": "Rejected"
     },
     {
@@ -76,7 +76,7 @@
         "amount": 1266.46,
         "category": "Training",
         "description": "Expense claim 8",
-        "submitted_date": "2026-05-31",
+        "submitted_date": "2026-06-01",
         "status": "Approved"
     },
     {
@@ -86,7 +86,7 @@
         "amount": 1149.7,
         "category": "Training",
         "description": "Expense claim 9",
-        "submitted_date": "2026-06-05",
+        "submitted_date": "2026-06-06",
         "status": "Approved"
     },
     {
@@ -96,7 +96,7 @@
         "amount": 53.73,
         "category": "Software",
         "description": "Expense claim 10",
-        "submitted_date": "2026-06-19",
+        "submitted_date": "2026-06-20",
         "status": "Approved"
     },
     {
@@ -106,7 +106,7 @@
         "amount": 1320.06,
         "category": "Travel",
         "description": "Expense claim 11",
-        "submitted_date": "2026-07-03",
+        "submitted_date": "2026-07-04",
         "status": "Approved"
     },
     {
@@ -116,7 +116,7 @@
         "amount": 1467.53,
         "category": "Training",
         "description": "Expense claim 12",
-        "submitted_date": "2026-06-30",
+        "submitted_date": "2026-07-01",
         "status": "Pending"
     },
     {
@@ -126,7 +126,7 @@
         "amount": 268.56,
         "category": "Training",
         "description": "Expense claim 13",
-        "submitted_date": "2026-05-31",
+        "submitted_date": "2026-06-01",
         "status": "Approved"
     },
     {
@@ -136,7 +136,7 @@
         "amount": 1139.02,
         "category": "Meals",
         "description": "Expense claim 14",
-        "submitted_date": "2026-06-19",
+        "submitted_date": "2026-06-20",
         "status": "Rejected"
     },
     {
@@ -146,7 +146,7 @@
         "amount": 1351.93,
         "category": "Office Supplies",
         "description": "Expense claim 15",
-        "submitted_date": "2026-07-01",
+        "submitted_date": "2026-07-02",
         "status": "Rejected"
     },
     {
@@ -156,7 +156,7 @@
         "amount": 523.68,
         "category": "Training",
         "description": "Expense claim 16",
-        "submitted_date": "2026-06-03",
+        "submitted_date": "2026-06-04",
         "status": "Approved"
     },
     {
@@ -166,7 +166,7 @@
         "amount": 129.71,
         "category": "Travel",
         "description": "Expense claim 17",
-        "submitted_date": "2026-06-24",
+        "submitted_date": "2026-06-25",
         "status": "Approved"
     },
     {
@@ -176,7 +176,7 @@
         "amount": 129.51,
         "category": "Meals",
         "description": "Expense claim 18",
-        "submitted_date": "2026-06-21",
+        "submitted_date": "2026-06-22",
         "status": "Approved"
     },
     {
@@ -186,7 +186,7 @@
         "amount": 820.37,
         "category": "Training",
         "description": "Expense claim 19",
-        "submitted_date": "2026-06-02",
+        "submitted_date": "2026-06-03",
         "status": "Pending"
     },
     {
@@ -196,7 +196,7 @@
         "amount": 1216.06,
         "category": "Meals",
         "description": "Expense claim 20",
-        "submitted_date": "2026-07-02",
+        "submitted_date": "2026-07-03",
         "status": "Rejected"
     }
 ]

@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from importlib import import_module
 from pathlib import Path
@@ -35,10 +36,15 @@ try:
 except ImportError:  # pragma: no cover - optional runtime dependency
     ToolReturnPart = None
 
-if Agent is not None:
-    agent = Agent(
-        "google:gemini-2.5-flash",
-        system_prompt="""
+class _UnavailableAgent:
+    def run_sync(self, *_args, **_kwargs):
+        raise RuntimeError("AI runtime is unavailable")
+
+    def tool_plain(self, func):
+        return func
+
+
+SYSTEM_PROMPT = """
 You are NovaLedger Inc. Finance Copilot.
 
 Important rules:
@@ -52,17 +58,25 @@ Important rules:
 - Never invent invoice details.
 - Format every answer clearly: start with a direct 1–2 sentence summary, then use bullet points or short paragraphs for details.
 - Do not cram the full answer into a single line.
-""",
-    )
-else:
-    class _FallbackAgent:
-        def run_sync(self, *_args, **_kwargs):
-            raise RuntimeError("AI runtime is unavailable")
+"""
 
-        def tool_plain(self, func):
-            return func
 
-    agent = _FallbackAgent()
+def _has_google_api_key() -> bool:
+    api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+    return bool(api_key and api_key.strip() not in {"", "your_api_key_here"})
+
+
+def _create_agent():
+    if Agent is None or not _has_google_api_key():
+        return _UnavailableAgent()
+
+    try:
+        return Agent("google:gemini-2.5-flash", system_prompt=SYSTEM_PROMPT)
+    except Exception:  # pragma: no cover - provider init failures
+        return _UnavailableAgent()
+
+
+agent = _create_agent()
 
 
 def search_knowledge_base(query: str) -> dict:
@@ -336,7 +350,7 @@ def _local_fallback_response(user_query: str) -> ChatResponse:
 
 def run_agent_query(user_query: str) -> ChatResponse:
     """Execute the finance agent and return a structured response."""
-    if agent is None:
+    if isinstance(agent, _UnavailableAgent):
         return _local_fallback_response(user_query)
 
     try:
@@ -350,7 +364,9 @@ def run_agent_query(user_query: str) -> ChatResponse:
     except Exception as exc:
         if ModelHTTPError is not None and isinstance(exc, ModelHTTPError):
             return _local_fallback_response(user_query)
-        if isinstance(exc, RuntimeError) and "Event loop is closed" in str(exc):
+        if isinstance(exc, RuntimeError) and (
+            "Event loop is closed" in str(exc) or "AI runtime is unavailable" in str(exc)
+        ):
             return _local_fallback_response(user_query)
         if isinstance(exc, RuntimeError):
             raise
@@ -361,7 +377,7 @@ if __name__ == "__main__":
     import asyncio
 
     async def main() -> None:
-        if agent is None:
+        if isinstance(agent, _UnavailableAgent):
             print("AI runtime is not available in this environment.")
             return
 
