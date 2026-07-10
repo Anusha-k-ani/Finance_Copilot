@@ -10,7 +10,7 @@ def test_run_agent_query_returns_fallback_on_runtime_error(monkeypatch):
     def raise_runtime_error(*args, **kwargs):
         raise RuntimeError("Event loop is closed")
 
-    monkeypatch.setattr("app.agent.finance_agent.agent.run_sync", raise_runtime_error)
+    monkeypatch.setattr("app.agent.finance_agent._get_agent", lambda: type("A", (), {"run_sync": raise_runtime_error})())
 
     response = run_agent_query(
         "Calculate EMI for principal 800000, rate 10.5%, tenure 60 months."
@@ -31,7 +31,7 @@ def test_run_agent_query_returns_fallback_on_model_http_error(monkeypatch):
             {"error": {"code": 429, "message": "quota exceeded"}},
         )
 
-    monkeypatch.setattr("app.agent.finance_agent.agent.run_sync", raise_quota_error)
+    monkeypatch.setattr("app.agent.finance_agent._get_agent", lambda: type("A", (), {"run_sync": raise_quota_error})())
     monkeypatch.setattr(
         "app.agent.finance_agent._get_hybrid_search",
         lambda: lambda *_args, **_kwargs: [

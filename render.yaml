@@ -2,7 +2,8 @@ services:
   - type: web
     name: finance-copilot
     runtime: python
-    plan: free
+    # Free tier (512 MB) OOMs with PyTorch + sentence-transformers. Starter gives enough RAM for local-like behavior.
+    plan: starter
     buildCommand: pip install -r requirements-render.txt
     startCommand: bash scripts/start_render.sh
     healthCheckPath: /_stcore/health
@@ -11,3 +12,5 @@ services:
         value: "3.13.0"
       - key: GEMINI_API_KEY
         sync: false
+      - key: RAG_MODE
+        value: hybrid

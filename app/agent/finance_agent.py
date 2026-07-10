@@ -90,7 +90,24 @@ def _create_agent():
         return _UnavailableAgent()
 
 
-agent = _create_agent()
+_agent = None
+_agent_tools_registered = False
+
+
+def _get_agent():
+    global _agent, _agent_tools_registered
+
+    if _agent is None:
+        _agent = _create_agent()
+
+    if not _agent_tools_registered and not isinstance(_agent, _UnavailableAgent):
+        global search_knowledge_base, calculate_emi, lookup_invoice
+        search_knowledge_base = _agent.tool_plain(search_knowledge_base)
+        calculate_emi = _agent.tool_plain(calculate_emi)
+        lookup_invoice = _agent.tool_plain(lookup_invoice)
+        _agent_tools_registered = True
+
+    return _agent
 
 
 def search_knowledge_base(query: str) -> dict:
@@ -147,12 +164,6 @@ def lookup_invoice(invoice_id: str) -> dict:
             return invoice
 
     return {"error": "Invoice not found"}
-
-
-if agent is not None:
-    search_knowledge_base = agent.tool_plain(search_knowledge_base)
-    calculate_emi = agent.tool_plain(calculate_emi)
-    lookup_invoice = agent.tool_plain(lookup_invoice)
 
 
 def _extract_agent_metadata(result) -> tuple[list[str], list[str]]:
@@ -366,6 +377,7 @@ def _local_fallback_response(user_query: str) -> ChatResponse:
 
 def run_agent_query(user_query: str) -> ChatResponse:
     """Execute the finance agent and return a structured response."""
+    agent = _get_agent()
     if isinstance(agent, _UnavailableAgent):
         return _local_fallback_response(user_query)
 
@@ -393,6 +405,7 @@ if __name__ == "__main__":
     import asyncio
 
     async def main() -> None:
+        agent = _get_agent()
         if isinstance(agent, _UnavailableAgent):
             print("AI runtime is not available in this environment.")
             return

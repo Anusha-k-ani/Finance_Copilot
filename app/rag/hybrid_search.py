@@ -1,24 +1,15 @@
+import os
 import pickle
 from functools import lru_cache
 from pathlib import Path
 
-import faiss
-import numpy as np
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
 
 STORE_DIR = Path(__file__).resolve().parent / "store"
 
 
 @lru_cache(maxsize=1)
-def _get_model() -> SentenceTransformer:
-    return SentenceTransformer("all-MiniLM-L6-v2")
-
-
-@lru_cache(maxsize=1)
-def _get_index_and_documents():
-    index = faiss.read_index(str(STORE_DIR / "finance.index"))
-
+def _get_documents_and_bm25():
     with open(STORE_DIR / "documents.pkl", "rb") as file:
         documents = pickle.load(file)
 
@@ -26,19 +17,22 @@ def _get_index_and_documents():
     tokenized_corpus = [doc.lower().split() for doc in corpus]
     bm25 = BM25Okapi(tokenized_corpus)
 
-    return index, documents, bm25
+    return documents, bm25
+
+
+@lru_cache(maxsize=1)
+def _get_semantic_index():
+    import faiss
+    import numpy as np
+    from sentence_transformers import SentenceTransformer
+
+    index = faiss.read_index(str(STORE_DIR / "finance.index"))
+    model = SentenceTransformer("all-MiniLM-L6-v2")
+    return index, model, np
 
 
 def hybrid_search(query: str, top_k: int = 5):
-    index, documents, bm25 = _get_index_and_documents()
-    model = _get_model()
-
-    query_embedding = model.encode([query], convert_to_numpy=True).astype("float32")
-    distances, indices = index.search(query_embedding, top_k)
-
-    semantic_results = {}
-    for score, idx in zip(distances[0], indices[0]):
-        semantic_results[idx] = float(score)
+    documents, bm25 = _get_documents_and_bm25()
 
     tokenized_query = query.lower().split()
     bm25_scores = bm25.get_scores(tokenized_query)
@@ -48,6 +42,15 @@ def hybrid_search(query: str, top_k: int = 5):
         for idx, score in enumerate(bm25_scores)
         if score > 0
     }
+
+    semantic_results = {}
+    if os.getenv("RAG_MODE", "hybrid").lower() != "bm25":
+        index, model, np = _get_semantic_index()
+        query_embedding = model.encode([query], convert_to_numpy=True).astype("float32")
+        distances, indices = index.search(query_embedding, top_k)
+
+        for score, idx in zip(distances[0], indices[0]):
+            semantic_results[int(idx)] = float(score)
 
     combined = {}
 

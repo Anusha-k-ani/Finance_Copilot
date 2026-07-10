@@ -74,12 +74,20 @@ Create a **Web Service** and use:
 |---|---|
 | **Build Command** | `pip install -r requirements-render.txt` |
 | **Start Command** | `bash scripts/start_render.sh` |
+| **Do NOT use** | `uv run streamlit ...` (re-downloads CUDA packages at startup → deploy fails) |
 | **Python Version** | `3.13.0` |
 | **Health Check Path** | `/_stcore/health` |
 
 Add `GEMINI_API_KEY` under **Environment**.
 
-> **Note:** The free Render plan has limited RAM. This app uses PyTorch and sentence-transformers for RAG, so if the service crashes on startup, upgrade to a plan with at least 2 GB RAM or disable RAG-heavy queries until upgraded.
+> **Important:** To run like local (full hybrid RAG + Gemini + Streamlit), use the **Starter** plan (2 GB RAM). The **Free** plan (512 MB) runs out of memory loading PyTorch and sentence-transformers.
+
+| Render setting | Value |
+|---|---|
+| **Instance type** | Starter (2 GB RAM) or higher |
+| **Build Command** | `pip install -r requirements-render.txt` |
+| **Start Command** | `bash scripts/start_render.sh` |
+| **Do NOT use** | `uv run streamlit ...` |
 
 ## Project Structure
 
