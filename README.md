@@ -80,17 +80,16 @@ Create a **Web Service** and use:
 
 Add `GEMINI_API_KEY` under **Environment**.
 
-Requires **Starter plan (2 GB RAM)** or higher for full hybrid RAG like local.
+Configured for **Render Free tier (512 MB)** — uses BM25 keyword search instead of PyTorch embeddings. Gemini chat, EMI, and invoice lookup work the same as local.
 
 | Setting | Value |
 |---|---|
-| **Instance type** | Starter (2 GB) or higher |
+| **Instance type** | Free |
 | **Build Command** | `pip install -r requirements-render.txt` |
 | **Start Command** | `bash scripts/start_render.sh` |
 | **Do NOT use** | `uv run streamlit ...` |
 | **Python Version** | `3.13.0` |
-| **Health Check Path** | `/_stcore/health` |
-| **Environment** | `RAG_MODE=hybrid`, `GEMINI_API_KEY=...` |
+| **Environment** | `RAG_MODE=bm25`, `GEMINI_API_KEY=...` |
 
 ## Project Structure
 

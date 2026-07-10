@@ -1,12 +1,7 @@
-# Render deps — CPU-only PyTorch, full hybrid RAG (Starter plan, 2 GB+).
---extra-index-url https://download.pytorch.org/whl/cpu
-
-faiss-cpu>=1.14.3
+# Free tier Render deps (512 MB) — BM25 keyword search, no PyTorch.
 numpy>=2.5.1
 pydantic>=2.13.4
 pydantic-ai>=2.7.0
 python-dotenv>=1.0.1
 rank-bm25>=0.2.2
-sentence-transformers>=5.6.0
 streamlit>=1.59.1
-torch>=2.13.0

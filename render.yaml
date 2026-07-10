@@ -2,7 +2,7 @@ services:
   - type: web
     name: finance-copilot
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements-render.txt
     startCommand: bash scripts/start_render.sh
     healthCheckPath: /_stcore/health
@@ -12,4 +12,4 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: RAG_MODE
-        value: hybrid
+        value: bm25
